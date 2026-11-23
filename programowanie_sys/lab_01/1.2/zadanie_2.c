@@ -1,15 +1,25 @@
-#include <stdio.h>
-#include <fcntl.h>
-#define MAX 512
+#include <fcntl.h>      
+#include <unistd.h>     
+#include <string.h>     
+#include <stdio.h>     
+#include <stdlib.h>    
 
-int main(int argc, char argv[]){
-    int desc_zrod, desc_cel;
-    int lbajt;
-    char buf[MAX];
+int main(int argc, char *argv[]){
 
-    desc_zrod = open(argv[1], O_RDWR);
-    desc_cel = creat(argv[2], 0640);
-    while((lbajt = read(desc_zrod, buf, MAX)) > 0){
+    const char *nazwa_pliku = argv[1];
+    char znak;
 
+    int fd = open(nazwa_pliku, O_RDWR);
+    
+    while(read(fd, &znak, 1) > 0){
+
+    if(znak == 'x'){
+        lseek(fd, -1, SEEK_CUR);
+        write(fd, "X", 1);
     }
+    }
+
+    close(fd);
+    return 0;
 }
+

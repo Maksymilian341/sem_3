@@ -1,17 +1,28 @@
-#include <stdio.h>
-#include <fcntl.h>
-#include <unistd.h>
-#define MAX 8
+#include <fcntl.h>      
+#include <unistd.h>     
+#include <string.h>     
+#include <stdio.h>     
+#include <stdlib.h>    
+
 
 int main(int argc, char* argv[]){
-    int desc_zrod, desc_cel;
-    int lbajt;
-    char buf[MAX];
+    
+    const char *nazwa_pliku = argv[1];
+    const char *nazwa_pliku_2 = argv[2];
+    char bufor[1024];
 
-    desc_zrod = open(argv[1], O_WRONLY, 0640);
-    desc_cel = open(argv[2], O_RDWR, 0640);
-    while((lbajt = read(desc_zrod, buf, MAX)) > 0){
-        write(desc_cel, buf, MAX);
+    int fd1 = open(nazwa_pliku, O_RDONLY);
+    int fd2 = open(nazwa_pliku_2, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+
+    ssize_t przeczytane;
+
+    while((przeczytane = read(fd1, &bufor, sizeof(bufor))) > 0){
+        
+        write(fd2, &bufor, przeczytane);
     }
+
+    close(fd1);
+    close(fd2);
     return 0;
+
 }

@@ -1,0 +1,14 @@
+My name is Andrzej Stroiński. I am an Assistant Professor in Institute of Computing Science at the Poznań University of Technology. I work in Distributed Systems Group under the lead of Professor Jerzy Brzeziński.
+
+In 2010 I had a research internship at Center for Research Computing (University of Notre Dame).
+
+I am a member of IEEE technical committee on Service Computing, co-founder of Polish Process Mining Research Group, and I am representative of the supporting organization in IEEE CIS Task Force on Process Mining.
+
+My research interests are:
+
+Distributed systems
+Process Mining
+Computer networks
+Operating Systems
+Mobile computing
+GameDev
