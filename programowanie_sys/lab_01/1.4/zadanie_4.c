@@ -17,7 +17,6 @@ int main(int argc, char* argv[]){
         lseek(fd, i, SEEK_SET);
         read(fd, &znak, 1);
         write(1, &znak, 1);
-        
     }
 
     close(fd);
